@@ -1,0 +1,18 @@
+<nav>
+  <ul>
+    <li><a href="{% url 'noticias_publicas' %}">Noticias públicas</a></li>
+
+    {% if user.is_authenticated %}
+        {% if user.tipo_perfil == 'miembro' or user.tipo_perfil == 'colaborador' %}
+            <li><a href="{% url 'noticias_miembros' %}">Zona Miembros</a></li>
+        {% endif %}
+        {% if user.tipo_perfil == 'colaborador' %}
+            <li><a href="{% url 'noticias_colaboradores' %}">Zona Colaboradores</a></li>
+        {% endif %}
+        <li><a href="{% url 'logout' %}">Cerrar sesión</a></li>
+    {% else %}
+        <li><a href="{% url 'login' %}">Iniciar sesión</a></li>
+        <li><a href="{% url 'register' %}">Registrarse</a></li>
+    {% endif %}
+  </ul>
+</nav>
